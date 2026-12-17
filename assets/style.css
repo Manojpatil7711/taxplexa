@@ -46,3 +46,6 @@ footer{margin-top:54px;background:color-mix(in srgb,var(--surface) 65%,transpare
 @media(max-width:650px){.w{width:min(100% - 28px,1160px)}header .w{min-height:68px;gap:10px}.logo{font-size:1.55rem}nav{order:3;width:100%;gap:18px;padding:3px 0 5px}nav a{font-size:.88rem}.hero{grid-template-columns:1fr;min-height:0;padding:25px 21px;border-radius:22px;margin-top:12px}.hero h1{font-size:clamp(2.55rem,11vw,3.5rem)}html[lang=hi] .hero h1,html[lang=mr] .hero h1{font-size:clamp(2rem,8vw,2.8rem)}.hero-panel{min-height:245px;padding:23px}.panel-number{margin-top:25px;font-size:5.2rem}.site-search{padding:17px;margin-bottom:42px}.section-heading{display:block}.section-heading>p{margin-top:10px}.cards{grid-template-columns:1fr;gap:12px}.cards a.tool-card{min-height:0;padding:19px}.trust-strip{justify-content:flex-start;gap:10px 18px}.box{border-radius:16px}}
 @media(min-width:651px) and (max-width:900px){.cards a.tool-card{min-height:220px}}
 @media(prefers-reduced-motion:reduce){.button-link,.cards a.tool-card{transition:none}}
+
+/* Mobile invoice table: avoid page-wide horizontal overflow. */
+@media(max-width:650px){table.inv{display:block;max-width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}}
