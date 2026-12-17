@@ -74,3 +74,10 @@ This branch is isolated from `main` and the live Netlify site.
 ## Remaining before full domain migration
 - Confirm an owned custom domain to use as the final canonical host (the current known public host is the Netlify subdomain).
 - Then attach the domain to Cloudflare Pages, update canonical, hreflang, Open Graph, robots and all sitemap URLs together, verify redirects, and submit the updated sitemap in Search Console.
+
+
+## Cloudflare clean-URL SEO correction — 18 December 2026
+- A fresh crawl of the Pages hostname confirmed that requests ending in `.html` receive HTTP 308 redirects to the same path without the extension, while the extensionless destination returns HTTP 200.
+- Updated page canonical URLs, Open Graph URLs, hreflang alternates, internal navigation/search links, and all three language sitemaps to use the final extensionless URLs.
+- Kept the homepage routes `/`, `/hi/`, and `/mr/` unchanged.
+- A fresh crawl and Google Search Console URL inspection are still required after deployment.

@@ -7,13 +7,13 @@
  const lang=document.documentElement.lang||"en";
  const cards=Array.from(document.querySelectorAll(".cards a"));
  const items=[
-  {url:"/loan-emi-calculator.html",en:"Loan EMI and Mortgage Calculator",hi:"लोन EMI और मॉर्गेज कैलकुलेटर",mr:"कर्ज EMI आणि मॉर्गेज कॅल्क्युलेटर",keys:"loan emi mortgage interest monthly payment"},
-  {url:"/compound-interest-calculator.html",en:"Compound Interest Calculator",hi:"चक्रवृद्धि ब्याज कैलकुलेटर",mr:"चक्रवाढ व्याज कॅल्क्युलेटर",keys:"compound interest savings investment"},
-  {url:"/uk-income-tax-calculator.html",en:"UK Income Tax and Take-Home Pay Calculator",hi:"यूके इनकम टैक्स कैलकुलेटर",mr:"यूके इन्कम टॅक्स कॅल्क्युलेटर",keys:"uk income tax salary take home pay national insurance hmrc"},
-  {url:"/uk-stamp-duty-calculator.html",en:"UK Stamp Duty SDLT Calculator",hi:"यूके स्टांप ड्यूटी कैलकुलेटर",mr:"यूके स्टॅम्प ड्युटी कॅल्क्युलेटर",keys:"uk stamp duty sdlt property home buyer england"},
-  {url:"/vat-sales-tax-calculator.html",en:"VAT and Sales Tax Calculator",hi:"VAT और सेल्स टैक्स कैलकुलेटर",mr:"VAT आणि सेल्स टॅक्स कॅल्क्युलेटर",keys:"vat sales tax add remove price"},
-  {url:"/gst-calculator.html",en:"GST Calculator India",hi:"भारत GST कैलकुलेटर",mr:"भारत GST कॅल्क्युलेटर",keys:"gst india goods services tax"},
-  {url:"/invoice-generator.html",en:"Free Invoice Generator",hi:"मुफ़्त इनवॉइस जनरेटर",mr:"मोफत इनव्हॉइस जनरेटर",keys:"invoice generator bill pdf receipt"}
+  {url:"/loan-emi-calculator",en:"Loan EMI and Mortgage Calculator",hi:"लोन EMI और मॉर्गेज कैलकुलेटर",mr:"कर्ज EMI आणि मॉर्गेज कॅल्क्युलेटर",keys:"loan emi mortgage interest monthly payment"},
+  {url:"/compound-interest-calculator",en:"Compound Interest Calculator",hi:"चक्रवृद्धि ब्याज कैलकुलेटर",mr:"चक्रवाढ व्याज कॅल्क्युलेटर",keys:"compound interest savings investment"},
+  {url:"/uk-income-tax-calculator",en:"UK Income Tax and Take-Home Pay Calculator",hi:"यूके इनकम टैक्स कैलकुलेटर",mr:"यूके इन्कम टॅक्स कॅल्क्युलेटर",keys:"uk income tax salary take home pay national insurance hmrc"},
+  {url:"/uk-stamp-duty-calculator",en:"UK Stamp Duty SDLT Calculator",hi:"यूके स्टांप ड्यूटी कैलकुलेटर",mr:"यूके स्टॅम्प ड्युटी कॅल्क्युलेटर",keys:"uk stamp duty sdlt property home buyer england"},
+  {url:"/vat-sales-tax-calculator",en:"VAT and Sales Tax Calculator",hi:"VAT और सेल्स टैक्स कैलकुलेटर",mr:"VAT आणि सेल्स टॅक्स कॅल्क्युलेटर",keys:"vat sales tax add remove price"},
+  {url:"/gst-calculator",en:"GST Calculator India",hi:"भारत GST कैलकुलेटर",mr:"भारत GST कॅल्क्युलेटर",keys:"gst india goods services tax"},
+  {url:"/invoice-generator",en:"Free Invoice Generator",hi:"मुफ़्त इनवॉइस जनरेटर",mr:"मोफत इनव्हॉइस जनरेटर",keys:"invoice generator bill pdf receipt"}
  ];
  const base=lang==="hi"?"/hi/":lang==="mr"?"/mr/":"/";
  const field=lang==="hi"?"hi":lang==="mr"?"mr":"en";
