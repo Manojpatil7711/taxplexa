@@ -1,5 +1,5 @@
-/* Taxplexa browser-only calculators. Version 2026-11-16-3. No data is sent to a server. */
-document.documentElement.dataset.taxplexaCalculatorVersion = "2026-11-16-3";
+/* Taxplexa browser-only calculators. Version 2026-12-18-1. No data is sent to a server. */
+document.documentElement.dataset.taxplexaCalculatorVersion = "2026-12-18-1";
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
@@ -123,10 +123,10 @@ let lineCount=0;
 window.addLine=function(){
  const table=$("lines");if(!table)return;
  if(!table.querySelector("thead"))table.innerHTML='<thead><tr><th scope="col">'+tr("Description")+'</th><th scope="col">'+tr("Qty")+'</th><th scope="col">'+tr("Unit price")+'</th><th scope="col">'+tr("Line total")+'</th></tr></thead><tbody></tbody>';
- const body=table.querySelector("tbody"),id=++lineCount,tr=document.createElement("tr");
- tr.innerHTML='<td><input aria-label="'+tr("Item description")+' '+id+'" class="item-desc" type="text" placeholder="'+tr("Service or product")+'"></td><td><input aria-label="'+tr("Quantity")+' '+id+'" class="item-qty" type="number" min="0" step="any" value="1"></td><td><input aria-label="'+tr("Unit price")+' '+id+'" class="item-price" type="number" min="0" step="any" value="0"></td><td class="item-total">0.00</td>';
- body.appendChild(tr);
- tr.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{const q=Number(tr.querySelector(".item-qty").value),p=Number(tr.querySelector(".item-price").value);tr.querySelector(".item-total").textContent=(q*p).toFixed(2);}));
+ const body=table.querySelector("tbody"),id=++lineCount,rowEl=document.createElement("tr");
+ rowEl.innerHTML='<td><input aria-label="'+tr("Item description")+' '+id+'" class="item-desc" type="text" placeholder="'+tr("Service or product")+'"></td><td><input aria-label="'+tr("Quantity")+' '+id+'" class="item-qty" type="number" min="0" step="any" value="1"></td><td><input aria-label="'+tr("Unit price")+' '+id+'" class="item-price" type="number" min="0" step="any" value="0"></td><td class="item-total">0.00</td>';
+ body.appendChild(rowEl);
+ rowEl.querySelectorAll("input").forEach(input=>input.addEventListener("input",()=>{const q=Number(rowEl.querySelector(".item-qty").value),p=Number(rowEl.querySelector(".item-price").value);rowEl.querySelector(".item-total").textContent=(q*p).toFixed(2);}));
 };
 window.makeInv=function(){
  const preview=$("out");if(!preview)return;
@@ -142,7 +142,10 @@ window.makeInv=function(){
 };
 function initTaxplexa(){
  if($("lines")&&!$("lines").querySelector("tbody"))window.addLine();
- const date=$("date");if(date&&!date.value){const now=new Date();date.value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+ const todayDate=()=>{const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);};
+ const date=$("date"),purchaseDate=$("purchaseDate");
+ if(date&&!date.value)date.value=todayDate();
+ if(purchaseDate&&!purchaseDate.value)purchaseDate.value=todayDate();
 }
 if(document.readyState==="loading"){
  document.addEventListener("DOMContentLoaded",initTaxplexa,{once:true});
