@@ -2,13 +2,16 @@
 
 Free multilingual tax and finance calculators (English, Hindi and Marathi).
 
-## Cloudflare preview workflow
+## Cloudflare Pages deployment
 
-- This branch is a non-production upgrade preview.
-- Cloudflare Pages project: `taxplexa-preview`.
-- Production deployment is disabled for this Pages project; the existing Netlify website remains the production site.
-- Static output is the repository root (no build command).
-- Preserve the current Netlify canonical URLs and existing sitemap URLs until a separately approved domain migration.
+- Cloudflare Pages project name: `taxplexa`.
+- Public Pages hostname: `https://taxplexa-preview.pages.dev`.
+- GitHub repository: `Manojpatil7711/taxplexa`.
+- Production branch: `cloudflare-production-ready`; production deployments are enabled.
+- The site is a static HTML deployment from the repository root; no build command is required.
+- The Netlify hostname remains a backup. The current Cloudflare HTML canonicals, hreflang alternates, Open Graph URLs, robots.txt and sitemap URLs use the Cloudflare Pages hostname.
+- Do not change the canonical hostname, custom domain, DNS or redirect strategy without a separately reviewed migration plan. Keep the existing page paths stable.
+- Cloudflare Web Analytics is configured for the Pages hostname. The project must be redeployed after analytics configuration changes for the beacon to be injected.
 
 ## Calculator scope
 
@@ -25,4 +28,4 @@ Free multilingual tax and finance calculators (English, Hindi and Marathi).
 
 ## Quality assurance
 
-Before publishing any change, test each calculator with known inputs and check language routes, canonical metadata, hreflang links, sitemap URLs, robots.txt, and missing-page handling. Do not switch the custom domain or change production canonical URLs as part of a preview deployment.
+Before publishing any change, test each calculator with known inputs and check language routes, canonical metadata, hreflang links, sitemap URLs, robots.txt, and missing-page handling. Do not mark a calculator or SEO migration complete until the live deployment has been checked.
