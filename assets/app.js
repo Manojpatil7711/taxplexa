@@ -12,6 +12,8 @@ Object.assign(translations.hi,{"Estimated Income Tax":"अनुमानित 
 Object.assign(translations.mr,{"Estimated Income Tax":"अंदाजित इन्कम टॅक्स","Annual income after Income Tax":"इन्कम टॅक्सनंतरचे वार्षिक उत्पन्न","Monthly income after Income Tax":"इन्कम टॅक्सनंतरचे मासिक उत्पन्न","Taxable income":"करपात्र उत्पन्न","Purchase date":"खरेदीची तारीख","Rate category":"दर प्रकार","Standard residential rates":"सामान्य निवासी दर","First-time buyer relief applied":"पहिल्यांदा घर खरेदीदार सवलत लागू","First-time buyer relief not available for this date or price":"या तारखेसाठी किंवा किमतीसाठी पहिल्यांदा खरेदीदार सवलत उपलब्ध नाही","Additional property surcharge applied":"अतिरिक्त मालमत्ता अधिभार लागू"});
 Object.assign(translations.hi,{"Taxable value":"कर योग्य मूल्य","GST amount":"GST राशि","Total including GST":"GST सहित कुल"});
 Object.assign(translations.mr,{"Taxable value":"करपात्र मूल्य","GST amount":"GST रक्कम","Total including GST":"GST सहित एकूण"});
+Object.assign(translations.hi,{"Temporary SDLT holiday rates":"अस्थायी SDLT अवकाश दरें"});
+Object.assign(translations.mr,{"Temporary SDLT holiday rates":"तात्पुरते SDLT सुट्टीचे दर"});
 const tr=value=>(translations[document.documentElement.lang]&&translations[document.documentElement.lang][value])||value;
 Object.assign(translations.hi,{"Item description":"वस्तु का विवरण","Quantity":"मात्रा","Add at least one invoice item.":"कम से कम एक वस्तु जोड़ें.","Complete each item with a description, positive quantity and non-negative price.":"हर वस्तु का विवरण, सकारात्मक मात्रा और शून्य या अधिक कीमत भरें.","Enter a valid tax rate from 0–100%.":"0–100% के बीच सही कर दर दर्ज करें."});
 Object.assign(translations.hi,{"Line total":"कुल राशि"});
@@ -109,7 +111,7 @@ window.calc=function(kind){
   const surchargeStart="2016-04-01",surchargeEnd="2024-10-30";
   const additionalRate=type==="add"?(date>="2024-10-31"?0.05:(date>=surchargeStart&&date<=surchargeEnd?0.03:0)):0;
   tax+=price*additionalRate;
-  const labels=type==="ftb"?(ftbEligible?"First-time buyer relief applied":"First-time buyer relief not available for this date or price"):type==="add"?"Additional property surcharge applied":"Standard residential rates";
+  const labels=type==="ftb"?(holidayA?"Temporary SDLT holiday rates":ftbEligible?"First-time buyer relief applied":"First-time buyer relief not available for this date or price"):type==="add"?"Additional property surcharge applied":"Standard residential rates";
   html=row("Estimated Stamp Duty",money(tax,"£"),true)+row("Property price",money(price,"£"))+row("Effective tax rate",(tax/price*100).toFixed(2)+"%")+row("Purchase date",date)+row("Rate category",labels);
   if(type==="ftb"&&!ftbAvailable)html+='<p>First-time buyer relief was not available before 22 November 2017.</p>';
   if(type==="ftb"&&ftbAvailable&&!ftbEligible)html+='<p>First-time buyer relief is not available when the purchase price exceeds the applicable limit.</p>';
